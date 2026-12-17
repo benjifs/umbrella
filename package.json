@@ -33,17 +33,17 @@
   "license": "MIT",
   "type": "module",
   "dependencies": {
-    "@11ty/eleventy": "^3.1.2",
-    "@11ty/eleventy-plugin-rss": "^2.0.4",
+    "@11ty/eleventy": "^3.1.8",
+    "@11ty/eleventy-plugin-rss": "^3.1.0",
     "@benjifs/github-store": "^0.2.0",
     "@benjifs/indieauth": "github:benjifs/indieauth",
     "@benjifs/micropub": "^2.0.1",
-    "dotenv": "^17.2.2",
-    "webmention-handler-netlify-blobs": "^0.3.0",
-    "webmention-receiver": "^0.6.0"
+    "dotenv": "^18.0.10",
+    "webmention-handler-netlify-blobs": "^0.5.0",
+    "webmention-receiver": "^0.8.0"
   },
   "devDependencies": {
-    "@11ty/eleventy-fetch": "^5.1.0",
+    "@11ty/eleventy-fetch": "^6.0.1",
     "netlify-webmentions-plugin": "^1.0.1"
   }
 }
