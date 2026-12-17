@@ -7,4 +7,5 @@ export default async (req) => indieauth.getMetadata(req, {
 	token_endpoint: `${URL}/token`,
 	introspection_endpoint: `${URL}/introspect`,
 	userinfo_endpoint: `${URL}/userinfo`,
+	jwks_uri: `${process.env.URL}/jwks`,
 })
