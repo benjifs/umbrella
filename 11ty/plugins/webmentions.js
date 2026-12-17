@@ -1,10 +1,5 @@
 import Fetch from '@11ty/eleventy-fetch'
-const {
-	URL,
-	WM_TOKEN,
-	SECRET,
-} = process.env
-const token = WM_TOKEN || (SECRET ? SECRET.slice(0, 8) : null)
+const { URL, WM_TOKEN } = process.env
 
 // Using `eleventy-fetch` instead of fetch to handle caching while testing locally.
 // For Netlify, it will still function as regular `fetch` as cache is cleared
@@ -19,7 +14,7 @@ const fetchWMs = async (url) => {
 export const webmentions = async () => {
 	const webmentions = {}
 	try {
-		const json = await fetchWMs(`${URL}/webmentions?token=${token}`)
+		const json = await fetchWMs(`${URL}/webmentions?token=${WM_TOKEN}`)
 		for (const [target, value] of Object.entries(json)) {
 			webmentions[target] = webmentions[target] || []
 			webmentions[target] = [ ...webmentions[target], ...value ]

@@ -7,7 +7,7 @@ and a simple site using [Eleventy](https://11ty.dev) as a static site generator.
 You can see a demo of what this site looks like at [umbrella.sploot.com](https://umbrella.sploot.com)
 and the code for it lives in the [demo branch](https://github.com/benjifs/umbrella/tree/demo).
 
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/benjifs/umbrella)
+[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/benjifs/umbrella&branch=fix/update-configs)
 
 ## Setup
 
@@ -17,22 +17,31 @@ during the setup process to add them.
 
 | Environment Variable | Description |
 | --- | --- |
-| `SECRET` | Random long string of characters |
 | `PASSWORD_SECRET` | Password hashed with [bcrypt](https://en.wikipedia.org/wiki/Bcrypt) |
+| `PRIVATE_KEY` | Private RSA key for token signing |
+| `PUBLIC_KEY` | Public key for `PRIVATE_KEY` |
 | `GITHUB_TOKEN` | GitHub [Personal access token](https://github.com/benjifs/github-store#setup) |
 | `GITHUB_USER` | GitHub username |
 | `GITHUB_REPO` | GitHub repository |
 | `NAME` | Name for your [`h-card`](https://indieweb.org/h-card) |
 
-### `SECRET`
-A random generated string which will be used to create the access token. You can generate it with:
-- `openssl rand -hex 16`
-- Generate a [random string](https://generate-random.org/string-generator)
-
 ### `PASSWORD_SECRET`
-Your password hashed with [bcrypt](https://en.wikipedia.org/wiki/Bcrypt). To do so you can either:
+Your password hashed with [bcrypt](https://en.wikipedia.org/wiki/Bcrypt). To do so
+you can either:
 - `htpasswd -bnBC 10 "" toomanysecrets | cut -d : -f 2` where "toomanysecrets" is the password
-- Use [bcrypt.io](https://www.bcrypt.io/) to create the hash
+- Use [this website](https://www.bcrypt.io/) to create the hash
+
+### `PRIVATE_KEY`
+You need to create a Public and Private RSA key to sign the tokens. To create a private key:
+```
+openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out private.pem
+```
+**IMPORTANT**: You should not share or add `private.pem` to your repository.
+
+### `PUBLIC_KEY`
+```
+openssl pkey -in private.pem -pubout -out public.pem
+```
 
 ### `GITHUB_TOKEN`
 You need one of the following tokens to work with the contents API:

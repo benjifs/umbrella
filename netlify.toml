@@ -17,8 +17,9 @@
 
 [template.environment]
   NAME = "Your name for your h-card"
-  SECRET = "Random long string of characters"
   PASSWORD_SECRET = "bcrypted password"
-  GITHUB_TOKEN = "GitHub Personal access token"
-  GITHUB_USER = "GitHub username"
-  GITHUB_REPO = "GitHub repository"
+  PRIVATE_KEY = "RSA Private Key"
+  PUBLIC_KEY = "RSA Public Key"
+  # GITHUB_TOKEN = "GitHub Personal access token"
+  # GITHUB_USER = "GitHub username"
+  # GITHUB_REPO = "GitHub repository"
