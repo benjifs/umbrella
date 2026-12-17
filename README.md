@@ -7,7 +7,7 @@ and a simple site using [Eleventy](https://11ty.dev) as a static site generator.
 You can see a demo of what this site looks like at [umbrella.sploot.com](https://umbrella.sploot.com)
 and the code for it lives in the [demo branch](https://github.com/benjifs/umbrella/tree/demo).
 
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/benjifs/umbrella&branch=fix/update-configs)
+[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/benjifs/umbrella)
 
 ## Setup
 
@@ -47,6 +47,9 @@ openssl pkey -in private.pem -pubout -out public.pem
 You need one of the following tokens to work with the contents API:
 - [Personal access token (classic)](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-personal-access-token-classic) with the `repo` scope selected.
 - [Fine-grained personal access token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token) for the repository you want access to with `Read and write` access to **Contents** and `Read` access to **Metadata**.
+> *NOTE*: If you're using the "Deploy to Netlify" button, the repository won't exist
+> until after the first build. You will have to generate the token after the repository
+> is cloned and then trigger a deploy with the new token.
 
 ### `GITHUB_USER` and `GITHUB_REPO`
 > *NOTE*: Netlify provides a `REPOSITORY_URL` environment variable which could be
